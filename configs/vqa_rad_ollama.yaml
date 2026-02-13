@@ -11,9 +11,10 @@ tasks:
   vqa_rad:
     type: "vqa_rad"
     data_path: "data/vqa_rad"
-    sample_size: 10
+    sample_size: 300
     random_seed: 42
     split: ["test"]
+    metrics: ["accuracy"]
 
 logging:
   wandb:

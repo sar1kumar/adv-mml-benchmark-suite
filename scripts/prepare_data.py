@@ -265,10 +265,50 @@ def validate_erqa_dataset(parquet_path):
         print(f"Error validating dataset: {e}")
         return False
 
+def prepare_benchlmm_data(output_base_dir):
+    """Prepares data for the BenchLMM task."""
+    print(f"Preparing BenchLMM data in {output_base_dir}...")
+    
+    # HuggingFace dataset URL for BenchLMM
+    benchlmm_url = "https://huggingface.co/datasets/AIFEG/BenchLMM/resolve/main/BenchGPT.zip"
+    
+    # Create a temporary download directory
+    temp_download_dir = os.path.join(output_base_dir, "temp_download_benchlmm")
+    os.makedirs(temp_download_dir, exist_ok=True)
+
+    # Download the dataset
+    zip_filename = download_file(benchlmm_url, temp_download_dir)
+    
+    if not zip_filename:
+        print("Failed to download BenchLMM data. Aborting.")
+        shutil.rmtree(temp_download_dir)
+        return
+
+    # Create the final BenchLMM data directory
+    benchlmm_data_dir = output_base_dir
+    os.makedirs(benchlmm_data_dir, exist_ok=True)
+
+    # Extract directly into the final directory
+    if not extract_zip(zip_filename, benchlmm_data_dir):
+        print("Failed to extract BenchLMM data. Aborting.")
+        shutil.rmtree(temp_download_dir)
+        return
+        
+    print("BenchLMM data preparation complete.")
+    print(f"Data should be in: {benchlmm_data_dir}")
+
+    # Clean up the downloaded zip file
+    os.remove(zip_filename)
+    # Remove the temporary download directory if it's empty
+    if not os.listdir(temp_download_dir):
+        os.rmdir(temp_download_dir)
+    elif temp_download_dir != benchlmm_data_dir:  # only remove if it's a separate temp dir
+        pass
+
 def main():
     parser = argparse.ArgumentParser(description="Download and prepare benchmark datasets.")
     parser.add_argument("--task", type=str, required=True, 
-                        choices=["vqa_rad", "sme", "omnimed_vqa", "erqa", "all"], # Add more tasks as needed
+                        choices=["vqa_rad", "sme", "omnimed_vqa", "erqa", "benchlmm", "all"], # Add more tasks as needed
                         help="The specific task to prepare data for, or 'all'.")
     parser.add_argument("--output", type=str, required=True,
                         help="The base directory where the task-specific data folder will be created (e.g., data/). The script will create a subfolder named after the task (e.g. data/vqa_rad).")
@@ -292,11 +332,16 @@ def main():
         prepare_omnimed_vqa_data(task_output_dir)
     elif args.task == "erqa":
         prepare_erqa_data(task_output_dir)
+    elif args.task == "benchlmm":
+        prepare_benchlmm_data(task_output_dir)
     elif args.task == "all":
         print("Preparing all datasets...")
         # Call each preparation function
         prepare_vqa_rad_data(os.path.join(args.output, "vqa_rad")) # Example: creates data/vqa_rad if output is data/
         prepare_sme_data(os.path.join(args.output, "sme"))
+        prepare_omnimed_vqa_data(os.path.join(args.output, "omnimed_vqa"))
+        prepare_erqa_data(os.path.join(args.output, "erqa"))
+        prepare_benchlmm_data(os.path.join(args.output, "benchlmm"))
         # Add other tasks here: prepare_other_task_data(os.path.join(args.output, "other_task"))
         print("All dataset preparation finished.")
     else:

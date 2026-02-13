@@ -1,0 +1,30 @@
+models:
+  gemini-2.0-flash-lite:
+    mode: "realtime"
+    type: "api"
+    model_name: "gemini-2.0-flash-lite"
+    api_key: "AIzaSyAR26ZK7hcyPlfz4gplZrFi-rgV2EkGv88"
+    max_tokens: 128000
+    temperature: 1.0
+    top_k: 64
+    top_p: 0.95
+tasks:
+  erqa:
+    type: "erqa"
+    data_path: "data/erqa"
+    sample_size: 4
+    random_seed: 42
+    metrics: ["accuracy"]
+
+logging:
+  wandb:
+    project: "multimodal-benchmarks"
+    entity: "erqa_gemini_2.0-flash-lite"
+    enabled: True
+    run_name: "erqa-evaluation"
+  save_predictions: True
+  output_dir: "results"
+
+device: "cuda"
+batch_size: 8
+num_workers: 4

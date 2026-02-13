@@ -1,33 +1,32 @@
 models:
-  gemini-2.0-flash:
+  gemini-2.5-flash:
     type: "api"
-    model_name: "gemini-2.0-flash"
-    api_key: "${GEMINI_API_KEY}"
+    mode: "realtime"
+    model_name: "gemini-2.5-flash-lite"
+    api_key: "AIzaSyAR26ZK7hcyPlfz4gplZrFi-rgV2EkGv88"
     max_tokens: 128000
-    temperature: 1
+    temperature: 1.0
     top_k: 64
     top_p: 0.95
 
 tasks:
   sme:
     type: "sme"
-    data_path: "data/sme/images"
+    data_path: "/home/skasarapu/repos/evals/gdm/mmb-suite/data/sme/images"
     split: ["test"]
-    sample_size: 10
+    sample_size: 6
     prompt_config:
       num_prompts: 8
       method: "random"
     random_seed: 42
+    metrics: ["accuracy", "mean_iou"]
 
 logging:
   wandb:
     project: "multimodal-benchmarks"
-    entity: "sme"
+    entity: "saravankumar0709-university-of-strathclyde"
     enabled: True
-    run_name: "test-run-log"
+    run_name: "sme-gemini-evaluation-6k"
   save_predictions: True
   output_dir: "results"
 
-device: "cuda"
-batch_size: 8
-num_workers: 4

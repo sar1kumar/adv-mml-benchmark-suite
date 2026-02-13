@@ -1,0 +1,27 @@
+models:
+  gemini-2.0-flash-lite:
+    type: "api"
+    api_key: "AIzaSyAR26ZK7hcyPlfz4gplZrFi-rgV2EkGv88"
+    model_name: "gemini-2.0-flash-lite"
+    max_tokens: 128000
+    temperature: 1.0
+    top_k: 64
+    top_p: 0.95
+
+tasks:
+  omnimed_vqa:
+    type: "omnimed_vqa"
+    data_path: "data/omnimed_vqa/OmniMedVQA"  # Path to the root OmniMedVQA directory
+    access_type: "Open-access"  # or "Restricted-access"
+    sample_size: 10  # samples per dataset
+    random_seed: 42
+    metrics: ["accuracy"]
+
+logging:
+  wandb:
+    project: "multimodal-benchmarks"
+    entity: "saravankumar0709-university-of-strathclyde"
+    enabled: True
+    run_name: "omnimed-vqa-evaluation"
+  save_predictions: True
+  output_dir: "results"

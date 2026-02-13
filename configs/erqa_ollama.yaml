@@ -11,14 +11,14 @@ tasks:
   erqa:
     type: "erqa"
     data_path: "data/erqa"
-    sample_size: 400
+    sample_size: 1
     random_seed: 42
     metrics: ["accuracy"]
 
 logging:
   wandb:
     project: "multimodal-benchmarks"
-    entity: "${WANDB_ENTITY}"
+    entity: "saravankumar0709-university-of-strathclyde"
     enabled: True
     run_name: "erqa-evaluation"
   save_predictions: True

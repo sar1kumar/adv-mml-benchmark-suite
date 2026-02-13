@@ -3,7 +3,7 @@ models:
     type: "api"
     mode: "batch"
     model_name: "gemini-2.0-flash-lite-001"
-    project_id: "your-project-id" # <-- IMPORTANT: CHANGE THIS
+    project_id: "gen-lang-client-0625756871" # <-- IMPORTANT: CHANGE THIS
     location: "us-central1"
     max_tokens: 8192
     temperature: 1.0
@@ -11,10 +11,10 @@ models:
     top_p: 0.95
 
     batch_config:
-      gcs_bucket: "gs://your-bucket-name" # <-- IMPORTANT: CHANGE THIS
+      gcs_bucket: "gs://gsoc_benchmark_25" # <-- IMPORTANT: CHANGE THIS
       upload_images: false 
-      gcs_image_prefix: "gs://your-bucket-name/erqa/images" # <--- Not required if already uploaded
-      output_prefix: "gs://your-bucket-name/batch_output/erqa/gemini_2_0_flash_lite"
+      gcs_image_prefix: "gs://gsoc_benchmark_25/erqa/images" # <--- Not required if already uploaded
+      output_prefix: "gs://gsoc_benchmark_25/batch_output/erqa/gemini_2_0_flash_lite"
       wait_for_completion: true
       poll_interval: 60
 

@@ -15,8 +15,6 @@ from math import ceil
 
 from .base_generator import BaseAdversarialGenerator
 
-
-
 def get_device():
     """Get the best available device with fallback logic"""
     if torch.cuda.is_available():

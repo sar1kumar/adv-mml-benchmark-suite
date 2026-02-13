@@ -2,7 +2,7 @@ models:
   gemma3:27b:
     type: "api"
     model_name: "gemma-3-27b-it"
-    api_key: "${GEMINI_API_KEY}"
+    api_key: "AIzaSyAR26ZK7hcyPlfz4gplZrFi-rgV2EkGv88"
     max_tokens: 128000
     top_k: 64
     top_p: 0.95

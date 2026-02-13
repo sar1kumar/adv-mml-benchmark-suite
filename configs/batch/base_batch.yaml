@@ -3,7 +3,6 @@ models:
     type: "api"
     mode: "batch" # Specify batch mode
     model_name: "gemini-2.5-flash-001"
-    api_key: "${GEMINI_API_KEY}" # Loaded from environment
     project_id: "your-gcp-project-id" # <-- IMPORTANT: CHANGE THIS
     location: "us-central1" # Or your preferred GCP location
 
@@ -23,8 +22,8 @@ models:
       
       # --- Optional Overrides for advanced use ---
       # To use pre-existing files on GCS instead of generating them, uncomment these lines:
-      # gcs_requests_file: "gs://your-benchmark-suite-bucket/erqa/requests_pregen.jsonl"
-      # gcs_metadata_file: "gs://your-benchmark-suite-bucket/erqa/metadata_pregen.json"
+      # gcs_requests_file: "gs://your-benchmark-suite-bucket/erqa/requests.jsonl"
+      # gcs_metadata_file: "gs://your-benchmark-suite-bucket/erqa/metadata.json"
 
       # Controls whether the script waits for the job to finish.
       wait_for_completion: true
@@ -33,7 +32,7 @@ models:
 tasks:
   erqa:
     type: "erqa"
-    # Local path to the dataset, used if `upload_images` is true.
+    # Local path to the dataset, used if `upload_images` is true or if `gcs_requests_file` is not provided.
     data_path: "data/erqa" 
     metrics: ["accuracy"]
 

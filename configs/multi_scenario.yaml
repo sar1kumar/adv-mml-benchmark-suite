@@ -2,7 +2,7 @@ models:
   gemma:
     type: "ollama"
     model_name: "gemma3:27b"
-    max_tokens: 128000  # 128k max tokens context window
+    max_tokens: 128000
     temperature: 1
     top_k: 64
     top_p: 0.95
@@ -10,7 +10,7 @@ models:
   gemini:
     type: "api"
     model_name: "gemini-2.0-flash"
-    api_key: "${GEMINI_API_KEY}"
+    api_key: "AIzaSyAR26ZK7hcyPlfz4gplZrFi-rgV2EkGv88"
     max_tokens: 128000
     temperature: 1
     top_k: 64
@@ -35,12 +35,6 @@ tasks:
     sample_size: 10
     random_seed: 42
     metrics: ["accuracy"]
-    
-  embodied_vqa:
-    type: "embodied_vqa"
-    data_path: "data/embodied_vqa"
-    split: ["train", "val"]
-    metrics: ["accuracy", "rouge"]
 
 logging:
   wandb:
@@ -51,6 +45,5 @@ logging:
   save_predictions: true
   output_dir: "results"
 
-device: "cuda"
-batch_size: 8
-num_workers: 4
+
+  

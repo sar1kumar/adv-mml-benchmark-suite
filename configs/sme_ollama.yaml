@@ -3,7 +3,7 @@ models:
     type: "ollama"
     model_name: "gemma3:27b"
     max_tokens: 128000 # 128k max tokens context window
-    temperature: 1
+    temperature: 1.0
     top_k: 64
     top_p: 0.95
 
@@ -13,6 +13,7 @@ tasks:
     data_path: "data/sme/images"
     split: ["test"]
     sample_size: 10
+    metrics: ["accuracy", "mean_iou"]
     prompt_config:
       num_prompts: 8
       method: "random"
@@ -21,12 +22,8 @@ tasks:
 logging:
   wandb:
     project: "multimodal-benchmarks"
-    entity: "sme"
+    entity: "saravankumar0709-university-of-strathclyde"
     enabled: True
-    run_name: "test-run-log"
+    run_name: "sme-ollama-evaluation"
   save_predictions: True
   output_dir: "results"
-
-device: "cuda"
-batch_size: 8
-num_workers: 4
